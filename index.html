@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GOODCALL — Good calls get paid.</title>
+<meta name="description" content="$GOODCALL pays its pump.fun creator rewards to holders whose callout is in profit. Every 10 minutes, in SOL.">
+<meta property="og:title" content="GOODCALL — Good calls get paid.">
+<meta property="og:description" content="Creator rewards go to holders whose callout is in profit. Every 10 minutes, in SOL.">
+<meta property="og:image" content="/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script src="config.js"></script>
+</head>
+<body>
+
+<div class="strip" aria-label="Recent good calls">
+  <div class="live"><span class="dot"></span>LIVE</div>
+  <div class="vp"><div class="track" id="track"></div></div>
+</div>
+
+<header class="nav">
+  <a class="brand" href="#">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0A0E0B"/><path d="M8.2 16.6l5.1 5.1L23.6 11.4" fill="none" stroke="#3DF59A" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M17.4 11.2h6.4v6.4" fill="none" stroke="#3DF59A" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    GOODCALL
+  </a>
+  <nav class="links">
+    <a href="#how">How it works</a>
+    <a href="#rules">Rules</a>
+    <a href="#board">The board</a>
+    <a href="#payouts">Payouts</a>
+  </nav>
+  <div class="actions">
+    <a class="btn btn-line" href="#check">Check wallet</a>
+    <a class="btn btn-ink" href="#call">Make a callout <span class="arr">→</span></a>
+  </div>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero">
+  <div class="copy">
+    <span class="eyebrow"><span class="chk"><svg viewBox="0 0 10 10"><path d="M2 5.2l2 2 4-4.4" fill="none" stroke="#3DF59A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Callout rewards for calls in profit</span>
+    <h1>Good calls<br>get <em>paid.</em></h1>
+    <p class="sub">Pump's $1M-a-day callout pot ends after eight days. <b>$GOODCALL keeps paying.</b> Its creator rewards go to holders whose callout is in profit, every 10 minutes, in SOL. Underwater calls wait for the price.</p>
+    <div class="ctas">
+      <a class="btn btn-ink btn-lg" href="#call">Make a callout <span class="arr">→</span></a>
+      <a class="btn btn-line btn-lg" data-pump href="https://pump.fun" target="_blank" rel="noopener">Buy on pump.fun</a>
+    </div>
+    <div><span class="ca"><span class="lab">CA</span><span class="ca-v" data-ca>— — — — — — — — — — — — pump</span><button class="copy" data-copy aria-label="Copy CA"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0A0E0B" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button></span></div>
+    <div class="facts">
+      <div class="fact"><div class="n">90%</div><div class="l">of creator rewards to calls in profit</div></div>
+      <div class="fact"><div class="n">10 min</div><div class="l">between payouts, sent in SOL</div></div>
+      <div class="fact"><div class="n">Sell = 0</div><div class="l">for that round. Hold to stay paid</div></div>
+    </div>
+  </div>
+
+  <div class="board" id="hero-board">
+    <div class="board-h">
+      <div class="t"><b>THE BOARD</b><span>example round</span></div>
+      <div class="s"><span class="dot"></span>scoring · payout in <b data-cd>06:41</b></div>
+    </div>
+    <svg class="chart" id="chart" viewBox="0 0 600 262" role="img" aria-label="Price chart with callouts marked"></svg>
+    <div class="rows" id="rows"></div>
+    <div class="legend">
+      <span><i class="m1"></i>Below the line: in profit, paid this round</span>
+      <span><i class="m2"></i>Above it: waits for the price</span>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="sec" id="why">
+  <div class="wrap">
+    <div class="sec-h">
+      <span class="kick">01 — Why</span>
+      <h2>Views can be farmed.<br><em>Profit can't.</em></h2>
+    </div>
+    <div class="vs">
+      <div class="vs-card old">
+        <div class="vs-tag">Paid on views or volume</div>
+        <ul>
+          <li>Alts and bots inflate views</li>
+          <li>Wash trades inflate volume</li>
+          <li>The loudest caller gets paid, even when everyone who followed is down</li>
+          <li>Calling late at the top pays the same as calling early</li>
+        </ul>
+      </div>
+      <div class="vs-card new">
+        <div class="vs-tag"><span class="dot"></span>Paid on profit — $GOODCALL</div>
+        <ul>
+          <li>A call earns only while the coin trades above where it was called</li>
+          <li>Early and right beats loud, every round</li>
+          <li>Price and balances are read on-chain. There is nothing to farm</li>
+          <li>Underwater calls aren't cut. They earn again when the price comes back</li>
+        </ul>
+      </div>
+    </div>
+    <p class="note">Pump moved its own callout rewards toward follower profit in October. $GOODCALL is built on that idea from the first block, and keeps paying after Pump's eight-day pot is gone.</p>
+  </div>
+</section>
+
+<!-- HOW -->
+<section class="sec" id="how">
+  <div class="wrap">
+    <div class="sec-h">
+      <span class="kick">02 — How it works</span>
+      <h2>Four steps.<br><em>One wallet.</em></h2>
+    </div>
+    <ol class="steps">
+      <li><span class="sn">01</span><h3>Hold</h3><p>Hold at least <b>250,000 $GOODCALL</b> in one wallet.</p></li>
+      <li><span class="sn">02</span><h3>Call it</h3><p>Post a callout on the $GOODCALL page on pump.fun from that wallet.</p></li>
+      <li><span class="sn">03</span><h3>Put it on the board</h3><p>Connect the same wallet here, paste your callout link and sign. Your entry is the market cap at that moment.</p></li>
+      <li><span class="sn">04</span><h3>Get paid</h3><p>Every 10 minutes, creator rewards are claimed and split across calls in profit. Paid in SOL, straight to your wallet.</p></li>
+    </ol>
+
+    <div class="formula">
+      <div class="f-l">
+        <span class="kick light">The math</span>
+        <div class="eq"><span>gain</span> = <span class="v">mcap now</span> ÷ <span class="v">mcap at your call</span> − 1</div>
+        <div class="eq"><span>share</span> = <span class="v">your gain</span> ÷ <span class="v">all gains in profit</span></div>
+        <p>Only calls in profit count. No wallet takes more than 25% of a round, and anything a cap holds back rolls into the next one.</p>
+      </div>
+      <div class="f-r">
+        <div class="ex-h">Example · 1.00 SOL to calls</div>
+        <div class="ex"><span>Called at $40K</span><span class="up">+400%</span><span>0.25 SOL</span></div>
+        <div class="ex"><span>Called at $80K</span><span class="up">+150%</span><span>0.25 SOL</span></div>
+        <div class="ex"><span>Called at $100K</span><span class="up">+100%</span><span>0.25 SOL</span></div>
+        <div class="ex"><span>Called at $125K</span><span class="up">+60%</span><span>0.18 SOL</span></div>
+        <div class="ex"><span>Called at $160K</span><span class="up">+25%</span><span>0.07 SOL</span></div>
+        <div class="ex off"><span>Called at $250K</span><span>−20%</span><span>waits</span></div>
+        <div class="ex-f">Mcap now $200K. The top three hit the 25% cap, the rest is split by gain.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RULES -->
+<section class="sec" id="rules">
+  <div class="wrap">
+    <div class="sec-h">
+      <span class="kick">03 — Rules</span>
+      <h2>Short list.<br><em>No exceptions.</em></h2>
+    </div>
+    <div class="rules">
+      <div class="rule"><b>250K to play</b><p>Hold 250,000+ $GOODCALL for the whole round. Buying more is fine.</p></div>
+      <div class="rule"><b>Sell = 0</b><p>Sell or send any amount and that call earns nothing for the round.</p></div>
+      <div class="rule"><b>Entry is locked</b><p>One call per wallet. Your entry is the mcap when you register. No resets.</p></div>
+      <div class="rule"><b>25% cap</b><p>No wallet takes more than 25% of a round. The rest rolls forward.</p></div>
+      <div class="rule"><b>No whales, no dev</b><p>Wallets holding 3%+ of supply, the dev wallet and the rewards wallet are excluded.</p></div>
+      <div class="rule"><b>90 / 10</b><p>90% of creator rewards go to calls in profit. 10% covers claim and transfer fees.</p></div>
+      <div class="rule"><b>Nobody in profit?</b><p>Then the round's pot rolls into the next round.</p></div>
+      <div class="rule"><b>Signed, not typed</b><p>You prove the wallet is yours with a free signature. No transaction, no approval.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- LIVE BOARD -->
+<section class="sec" id="board">
+  <div class="wrap">
+    <div class="sec-h row-h">
+      <div>
+        <span class="kick">04 — The board</span>
+        <h2>Every call,<br><em>scored live.</em></h2>
+      </div>
+      <div class="live-stats">
+        <div><span>Mcap now</span><b data-mcap>—</b></div>
+        <div><span>Calls in profit</span><b data-inprofit>—</b></div>
+        <div><span>Next payout</span><b data-cd>—</b></div>
+      </div>
+    </div>
+    <div class="table">
+      <div class="t-head"><span>#</span><span>Wallet</span><span>Entry</span><span>Gain</span><span>Est. share</span><span>Callout</span></div>
+      <div id="live-rows"><div class="empty">No calls on the board yet. <a href="#call">Be the first good call →</a></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- MAKE A CALLOUT -->
+<section class="sec" id="call">
+  <div class="wrap two">
+    <div>
+      <span class="kick">05 — Make a callout</span>
+      <h2>Call it.<br><em>Then claim it.</em></h2>
+      <p class="lead">Post your callout on the $GOODCALL page on pump.fun first. Then put it on the board from the same wallet.</p>
+      <a class="btn btn-line" data-pump href="https://pump.fun" target="_blank" rel="noopener">Open $GOODCALL on pump.fun ↗</a>
+    </div>
+    <div class="panel" id="reg">
+      <div class="p-step"><span>1</span>Connect the wallet that holds and made the callout</div>
+      <button class="btn btn-ink wide" id="connect">Connect wallet</button>
+      <div class="p-step"><span>2</span>Paste your pump.fun callout link</div>
+      <input class="in" id="link" placeholder="https://pump.fun/…" autocomplete="off">
+      <div class="p-step"><span>3</span>Sign to register. Free, no transaction</div>
+      <button class="btn btn-mint wide" id="register" disabled>Sign and put it on the board</button>
+      <div class="msg" id="reg-msg"></div>
+    </div>
+  </div>
+</section>
+
+<!-- CHECK WALLET -->
+<section class="sec" id="check">
+  <div class="wrap two">
+    <div>
+      <span class="kick">06 — Check a wallet</span>
+      <h2>Am I a<br><em>good call?</em></h2>
+      <p class="lead">Paste any wallet to see its balance, whether it qualifies, and how its call stands right now.</p>
+    </div>
+    <div class="panel">
+      <div class="check-row">
+        <input class="in" id="wallet-in" placeholder="Wallet address" autocomplete="off">
+        <button class="btn btn-ink" id="check-btn">Check</button>
+      </div>
+      <div class="result" id="check-out">
+        <div><span>Balance</span><b>—</b></div>
+        <div><span>Qualifies</span><b>—</b></div>
+        <div><span>Entry</span><b>—</b></div>
+        <div><span>Gain now</span><b>—</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PAYOUTS -->
+<section class="sec" id="payouts">
+  <div class="wrap">
+    <div class="sec-h row-h">
+      <div>
+        <span class="kick">07 — Payouts</span>
+        <h2>Every payout<br><em>is a receipt on-chain.</em></h2>
+      </div>
+      <p class="lead side">Rewards are claimed and sent from one public rewards wallet. Every transfer links to Solscan.<br><a class="wlink" data-rewards href="#" target="_blank" rel="noopener">Rewards wallet ↗</a></p>
+    </div>
+    <div class="table">
+      <div class="t-head pay"><span>Round</span><span>Time</span><span>Claimed</span><span>To calls</span><span>Wallets paid</span><span>Tx</span></div>
+      <div id="pay-rows"><div class="empty">The first payout goes out in the first round with a call in profit.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec" id="faq">
+  <div class="wrap two">
+    <div>
+      <span class="kick">08 — FAQ</span>
+      <h2>Fair<br><em>questions.</em></h2>
+    </div>
+    <div class="faq">
+      <details open><summary>Where does the money come from?</summary><p>pump.fun pays a creator reward on every $GOODCALL trade. Instead of going to a dev, it is claimed every 10 minutes and 90% is split across calls in profit.</p></details>
+      <details><summary>Why is my entry the mcap when I register, not when I called?</summary><p>So nobody can backdate a call. The moment you sign is the moment you're on record.</p></details>
+      <details><summary>My call is underwater. Am I out?</summary><p>No. It just earns nothing while the price is below your entry. When the price climbs back above it, you're paid again. Only selling or sending takes you out of a round.</p></details>
+      <details><summary>Can a round pay zero?</summary><p>Yes. Rewards depend on trading volume. If there's no volume, or no call is in profit, there's nothing to pay and the pot rolls forward.</p></details>
+      <details><summary>Is this run by pump.fun?</summary><p>No. $GOODCALL is an independent coin on pump.fun and is not affiliated with pump.fun.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="f-top">
+      <a class="brand" href="#">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#3DF59A"/><path d="M8.2 16.6l5.1 5.1L23.6 11.4" fill="none" stroke="#0A0E0B" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M17.4 11.2h6.4v6.4" fill="none" stroke="#0A0E0B" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        GOODCALL
+      </a>
+      <div class="f-links">
+        <a data-x href="https://x.com" target="_blank" rel="noopener">X</a>
+        <a data-pump href="https://pump.fun" target="_blank" rel="noopener">pump.fun</a>
+        <a data-dex href="https://dexscreener.com/solana" target="_blank" rel="noopener">Dexscreener</a>
+      </div>
+    </div>
+    <p class="disc">$GOODCALL is a memecoin with no promise of profit. Payouts come only from pump.fun creator rewards, depend on trading volume and can be zero. Not affiliated with pump.fun. Nothing here is financial advice.</p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+<script src="live.js"></script>
+</body>
+</html>
