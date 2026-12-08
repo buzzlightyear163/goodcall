@@ -47,7 +47,7 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 /* header */
 .nav{max-width:1320px;margin:0 auto;padding:22px 40px;display:flex;align-items:center;justify-content:space-between}
 .brand{display:flex;align-items:center;gap:11px;font-weight:700;font-size:18px;letter-spacing:-.02em}
-.brand svg{width:32px;height:32px;display:block}
+.brand svg.mark{width:34px;height:25px;display:block}
 .links{display:flex;gap:34px;font-size:14px;color:var(--muted)}
 .links a:hover{color:var(--ink)}
 .actions{display:flex;gap:10px}
